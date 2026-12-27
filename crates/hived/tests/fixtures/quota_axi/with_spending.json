@@ -1,0 +1,170 @@
+{
+ "generatedAt": "2026-12-21T15:43:26.059Z",
+ "schemaVersion": 5,
+ "providers": [
+  {
+   "provider": "claude",
+   "plan": "max",
+   "windows": [
+    {
+     "id": "five_hour",
+     "label": "session",
+     "kind": "session",
+     "resetsAt": "2026-12-21T20:30:00+00:00",
+     "percentRemaining": 98,
+     "pace": {
+      "status": "behind",
+      "reservePercentPoints": 2.4781,
+      "burnMultiple": 0.4466
+     },
+     "cost": 1.5,
+     "spendUsd": 2.5,
+     "credits": 99
+    },
+    {
+     "id": "seven_day",
+     "label": "week",
+     "kind": "weekly",
+     "resetsAt": "2026-12-28T00:00:00+00:00",
+     "percentRemaining": 77,
+     "pace": {
+      "status": "ahead",
+      "reservePercentPoints": -13.6405,
+      "burnMultiple": 2.4574
+     }
+    },
+    {
+     "id": "model:fable",
+     "label": "Fable week",
+     "kind": "model",
+     "resetsAt": "2026-12-28T00:00:00+00:00",
+     "percentRemaining": 95,
+     "pace": {
+      "status": "behind",
+      "reservePercentPoints": 4.3595,
+      "burnMultiple": 0.5342
+     }
+    },
+    {
+     "id": "extra_usage",
+     "label": "extra usage",
+     "kind": "credits",
+     "percentUsed": 40,
+     "percentRemaining": 60,
+     "spentUsd": 42.5,
+     "limitUsd": 100
+    }
+   ],
+   "state": {
+    "status": "fresh",
+    "stale": false
+   },
+   "quotaSemantics": {
+    "status": "known",
+    "effectiveAvailability": [
+     {
+      "scope": "all_models",
+      "status": "known",
+      "effectivePercentRemaining": 77,
+      "boundedBy": [
+       "five_hour",
+       "seven_day"
+      ],
+      "limitingWindowIds": [
+       "seven_day"
+      ],
+      "pace": {
+       "status": "mixed",
+       "aheadWindowIds": [
+        "seven_day"
+       ],
+       "worstReservePercentPoints": -13.6405,
+       "worstReserveWindowId": "seven_day"
+      },
+      "runway": {
+       "status": "projected_exhaustion",
+       "usableRunwaySeconds": 189507,
+       "projectedExhaustedAt": "2026-12-23T20:21:53.300Z",
+       "limitingWindowId": "seven_day",
+       "projectionConfidence": "early"
+      },
+      "selection": {
+       "status": "known",
+       "spendPriority": -1.5447
+      }
+     },
+     {
+      "scope": "model:fable",
+      "status": "known",
+      "effectivePercentRemaining": 77,
+      "boundedBy": [
+       "five_hour",
+       "seven_day",
+       "model:fable"
+      ],
+      "limitingWindowIds": [
+       "seven_day"
+      ],
+      "pace": {
+       "status": "mixed",
+       "aheadWindowIds": [
+        "seven_day"
+       ],
+       "worstReservePercentPoints": -13.6405,
+       "worstReserveWindowId": "seven_day"
+      },
+      "runway": {
+       "status": "projected_exhaustion",
+       "usableRunwaySeconds": 189507,
+       "projectedExhaustedAt": "2026-12-23T20:21:53.300Z",
+       "limitingWindowId": "seven_day",
+       "projectionConfidence": "early"
+      },
+      "selection": {
+       "status": "known",
+       "spendPriority": -0.5305
+      }
+     }
+    ]
+   },
+   "credits": {
+    "unlimited": false,
+    "unit": "usd",
+    "balance": 42.5,
+    "used": 7.25
+   },
+   "spend": {
+    "usd": 12.34
+   },
+   "costUsd": 3.21
+  },
+  {
+   "provider": "codex",
+   "plan": "team",
+   "windows": [
+    {
+     "id": "five_hour",
+     "label": "session",
+     "kind": "session",
+     "resetsAt": "2026-12-21T20:00:00.000Z",
+     "percentRemaining": 92
+    },
+    {
+     "id": "spend_control",
+     "label": "workspace credit cap",
+     "kind": "credits",
+     "percentUsed": 30,
+     "percentRemaining": 70,
+     "limitCredits": 500,
+     "usedCredits": 150,
+     "remainingCredits": 350,
+     "creditUnit": "usd"
+    }
+   ],
+   "state": {
+    "status": "fresh",
+    "stale": false
+   }
+  }
+ ]
+}

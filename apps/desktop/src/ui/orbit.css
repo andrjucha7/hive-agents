@@ -1,0 +1,82 @@
+/* Orbit look (rail, sidebar, Settings). Every name has the orbit- prefix, so nothing here
+   meets a Radix --color-* name or the legacy --accent, --panel, --muted and --edge. */
+:root,
+.orbit {
+  --orbit-background: #101010;
+  --orbit-foreground: #f4f4f5;
+  --orbit-panel: #1a1a1a;
+  --orbit-card: #1f1f1f;
+  --orbit-card-foreground: #f4f4f5;
+  --orbit-popover: #1f1f1f;
+  --orbit-popover-foreground: #f4f4f5;
+  --orbit-primary: #ededed;
+  --orbit-primary-foreground: #141414;
+  --orbit-secondary: #262626;
+  --orbit-secondary-foreground: #f4f4f5;
+  --orbit-muted: #262626;
+  --orbit-muted-foreground: #a1a1a1;
+  --orbit-accent: #2a2a2a;
+  --orbit-accent-foreground: #f4f4f5;
+  --orbit-destructive: #f05252;
+  --orbit-border: rgb(255 255 255 / 8%);
+  --orbit-input: rgb(255 255 255 / 12%);
+  --orbit-ring: #8b5cf6;
+  --orbit-row: #222222;
+  --orbit-row-active: #262626;
+
+  --orbit-c-all: #2f6fef;
+  --orbit-c-approval: #f59e0b;
+  --orbit-c-question: #8b5cf6;
+  --orbit-c-failure: #ef4444;
+  --orbit-c-ok: #22c55e;
+
+  --orbit-sidebar: #101010;
+  --orbit-sidebar-foreground: #f4f4f5;
+  --orbit-sidebar-primary: #2f6fef;
+  --orbit-sidebar-primary-foreground: #fafafa;
+  --orbit-sidebar-accent: #1f1f1f;
+  --orbit-sidebar-accent-foreground: #f4f4f5;
+  --orbit-sidebar-border: rgb(255 255 255 / 8%);
+  --orbit-sidebar-ring: #8b5cf6;
+}
+
+@theme inline {
+  --color-orbit-background: var(--orbit-background);
+  --color-orbit-foreground: var(--orbit-foreground);
+  --color-orbit-panel: var(--orbit-panel);
+  --color-orbit-card: var(--orbit-card);
+  --color-orbit-card-foreground: var(--orbit-card-foreground);
+  --color-orbit-popover: var(--orbit-popover);
+  --color-orbit-popover-foreground: var(--orbit-popover-foreground);
+  --color-orbit-primary: var(--orbit-primary);
+  --color-orbit-primary-foreground: var(--orbit-primary-foreground);
+  --color-orbit-secondary: var(--orbit-secondary);
+  --color-orbit-secondary-foreground: var(--orbit-secondary-foreground);
+  --color-orbit-muted: var(--orbit-muted);
+  --color-orbit-muted-foreground: var(--orbit-muted-foreground);
+  --color-orbit-accent: var(--orbit-accent);
+  --color-orbit-accent-foreground: var(--orbit-accent-foreground);
+  --color-orbit-destructive: var(--orbit-destructive);
+  --color-orbit-border: var(--orbit-border);
+  --color-orbit-input: var(--orbit-input);
+  --color-orbit-ring: var(--orbit-ring);
+  --color-orbit-row: var(--orbit-row);
+  --color-orbit-row-active: var(--orbit-row-active);
+  --color-orbit-c-all: var(--orbit-c-all);
+  --color-orbit-c-approval: var(--orbit-c-approval);
+  --color-orbit-c-question: var(--orbit-c-question);
+  --color-orbit-c-failure: var(--orbit-c-failure);
+  --color-orbit-c-ok: var(--orbit-c-ok);
+  --color-orbit-sidebar: var(--orbit-sidebar);
+  --color-orbit-sidebar-foreground: var(--orbit-sidebar-foreground);
+  --color-orbit-sidebar-primary: var(--orbit-sidebar-primary);
+  --color-orbit-sidebar-primary-foreground: var(--orbit-sidebar-primary-foreground);
+  --color-orbit-sidebar-accent: var(--orbit-sidebar-accent);
+  --color-orbit-sidebar-accent-foreground: var(--orbit-sidebar-accent-foreground);
+  --color-orbit-sidebar-border: var(--orbit-sidebar-border);
+  --color-orbit-sidebar-ring: var(--orbit-sidebar-ring);
+}
+
+@theme static {
+  --font-geist: "Geist Variable", sans-serif;
+}

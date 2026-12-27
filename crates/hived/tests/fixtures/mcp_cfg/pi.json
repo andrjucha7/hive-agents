@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "files-mcp"
+      ],
+      "env": {
+        "FILES_ROOT": "/srv/x"
+      }
+    },
+    "docs": {
+      "url": "https://docs.example/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DOCS_KEY}"
+      }
+    }
+  }
+}

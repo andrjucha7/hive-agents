@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__QUIZ_TITLE__ · expl quiz</title>
+<style>
+:root {
+  --bg: #f7f6f3; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --border: #e2e0da;
+  --accent: #3b5bdb; --ok: #2b8a3e; --ok-bg: #ebfbee; --bad: #c92a2a; --bad-bg: #fff5f5;
+  --review: #e67700; --code-bg: #f1f0ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141416; --card: #1d1d20; --text: #ececf0; --muted: #9a9aa3; --border: #2e2e33;
+    --accent: #748ffc; --ok: #69db7c; --ok-bg: #12261a; --bad: #ff8787; --bad-bg: #2a1515;
+    --review: #ffa94d; --code-bg: #26262b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 28px; font-size: .95rem; }
+.q { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.q-head { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font-size: .8rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; }
+.tag { border: 1px solid var(--border); border-radius: 99px; padding: 1px 8px; }
+.tag.review { color: var(--review); border-color: var(--review); }
+.prompt { font-weight: 600; margin: 0 0 12px; white-space: pre-wrap; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: .85rem; margin: 0 0 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+label.opt { display: flex; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+label.opt:hover { border-color: var(--accent); }
+label.opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+label.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+input[type=text], textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text); font: inherit; }
+textarea { min-height: 110px; resize: vertical; }
+.fb { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: .92rem; display: none; }
+.fb.ok { display: block; background: var(--ok-bg); color: var(--ok); }
+.fb.bad { display: block; background: var(--bad-bg); color: var(--bad); }
+.fb.open { display: block; background: var(--code-bg); color: var(--muted); }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; }
+button.secondary { background: transparent; color: var(--accent); }
+#status { color: var(--muted); font-size: .92rem; }
+#status.ok { color: var(--ok); } #status.bad { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <form id="quiz"></form>
+  <div class="bar">
+    <button class="primary" id="submit" type="button">Submit answers</button>
+    <button class="secondary" id="copy" type="button">Copy answers</button>
+    <span id="status"></span>
+  </div>
+</main>
+<script id="quiz-data" type="application/json">__QUIZ_DATA__</script>
+<script>
+(function () {
+  const quiz = JSON.parse(document.getElementById("quiz-data").textContent);
+  const form = document.getElementById("quiz");
+  const statusEl = document.getElementById("status");
+  const draftKey = "expl-draft-" + quiz.id;
+  const labels = { mc: "Multiple choice", where: "Where would you change it?", explain: "Explain", purpose: "What does it do?" };
+
+  document.title = quiz.title + " · expl quiz";
+  document.getElementById("title").textContent = quiz.title;
+  const open = quiz.questions.filter(q => q.type === "explain" || q.type === "purpose").length;
+  document.getElementById("sub").textContent =
+    quiz.questions.length + " questions · closed questions are checked instantly, " +
+    open + " open ones are graded by Claude when you run /expl check";
+
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  let draft = {};
+  try { draft = JSON.parse(localStorage.getItem(draftKey) || "{}"); } catch (e) {}
+  function saveDraft() { try { localStorage.setItem(draftKey, JSON.stringify(collect())); } catch (e) {} }
+
+  quiz.questions.forEach((q, i) => {
+    const box = el("div", { class: "q", id: "q-" + q.id });
+    const head = el("div", { class: "q-head" });
+    head.append(el("span", {}, "Q" + (i + 1)), el("span", { class: "tag" }, labels[q.type] || q.type));
+    if (q.review_of) head.append(el("span", { class: "tag review", title: q.review_of }, "Review"));
+    box.append(head, el("p", { class: "prompt" }, q.prompt));
+    if (q.code) {
+      const pre = el("pre"); pre.append(el("code", {}, q.code)); box.append(pre);
+    }
+    const prev = draft[q.id] ? draft[q.id].value : undefined;
+    if (q.type === "mc") {
+      q.options.forEach((o, j) => {
+        const lab = el("label", { class: "opt" });
+        const r = el("input", { type: "radio", name: q.id, value: String(j) });
+        if (prev === j) r.checked = true;
+        lab.append(r, el("span", {}, o));
+        box.append(lab);
+      });
+    } else if (q.type === "where") {
+      const inp = el("input", { type: "text", name: q.id, placeholder: "file path or function name", autocomplete: "off" });
+      if (prev) inp.value = prev;
+      box.append(inp);
+    } else {
+      const ta = el("textarea", { name: q.id, placeholder: "Your answer in your own words…" });
+      if (prev) ta.value = prev;
+      box.append(ta);
+    }
+    box.append(el("div", { class: "fb" }));
+    form.append(box);
+  });
+  form.addEventListener("input", saveDraft);
+  form.addEventListener("change", saveDraft);
+
+  function norm(s) { return String(s).trim().toLowerCase().replace(/\\/g, "/").replace(/^\.\//, "").replace(/\(\)$/, ""); }
+  function whereOk(q, v) {
+    const n = norm(v);
+    return !!n && q.accept.some(a => { const x = norm(a); return n === x || n.endsWith("/" + x) || n.endsWith(x); });
+  }
+
+  function collect() {
+    const out = {};
+    quiz.questions.forEach(q => {
+      if (q.type === "mc") {
+        const c = form.querySelector('input[name="' + q.id + '"]:checked');
+        out[q.id] = { value: c ? Number(c.value) : null };
+        if (c) out[q.id].correct = Number(c.value) === q.answer;
+      } else {
+        const v = form.querySelector('[name="' + q.id + '"]').value;
+        out[q.id] = { value: v };
+        if (q.type === "where" && v.trim()) out[q.id].correct = whereOk(q, v);
+      }
+    });
+    return out;
+  }
+
+  function showFeedback(answers) {
+    let closed = 0, right = 0;
+    quiz.questions.forEach(q => {
+      const box = document.getElementById("q-" + q.id);
+      const fb = box.querySelector(".fb");
+      const a = answers[q.id];
+      if (q.type === "mc" || q.type === "where") {
+        closed++;
+        if (a.correct) right++;
+        if (q.type === "mc") box.querySelectorAll("label.opt").forEach((lab, j) => {
+          lab.classList.toggle("correct", j === q.answer);
+          lab.classList.toggle("wrong", j === a.value && j !== q.answer);
+        });
+        fb.className = "fb " + (a.correct ? "ok" : "bad");
+        let msg = a.correct ? "Correct." : "Not quite.";
+        if (!a.correct && q.type === "where") msg += " Expected something like: " + q.accept[0];
+        if (q.explanation) msg += " " + q.explanation;
+        fb.textContent = msg;
+      } else {
+        fb.className = "fb open";
+        fb.textContent = a.value.trim() ? "Saved — Claude will grade this on /expl check." : "Left blank.";
+      }
+    });
+    return { closed, right };
+  }
+
+  document.getElementById("submit").addEventListener("click", async () => {
+    const answers = collect();
+    const blanks = quiz.questions.filter(q => answers[q.id].value === null || answers[q.id].value === "").length;
+    if (blanks && !confirm(blanks + " question(s) are blank. Submit anyway?")) return;
+    const { closed, right } = showFeedback(answers);
+    const summary = closed ? right + "/" + closed + " closed questions correct. " : "";
+    if (location.protocol.startsWith("http")) {
+      try {
+        const r = await fetch("/submit/" + encodeURIComponent(quiz.id), {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers })
+        });
+        if (!r.ok) throw new Error(r.status);
+        statusEl.className = "ok";
+        statusEl.textContent = summary + "Submitted ✓ — now run /expl check in Claude Code.";
+        return;
+      } catch (e) { /* fall through to copy */ }
+    }
+    statusEl.className = "bad";
+    statusEl.textContent = summary + "Couldn't reach the quiz server — click “Copy answers” and paste them after /expl check.";
+  });
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const text = "/expl check\n" + JSON.stringify({ id: quiz.id, answers: collect() }, null, 2);
+    try { await navigator.clipboard.writeText(text); statusEl.className = "ok"; statusEl.textContent = "Copied — paste it into Claude Code."; }
+    catch (e) { prompt("Copy this:", text); }
+  });
+})();
+</script>
+</body>
+</html>

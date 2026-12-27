@@ -1,0 +1,2 @@
+W1221 13:42:40.735400       1 composite_token_storage.go:699] Failed to load stored token from keyring, falling back to file: The name org.freedesktop.secrets was not provided by any .service files
+Signed in as user@example.com (Google OAuth).

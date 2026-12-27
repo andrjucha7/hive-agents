@@ -1,0 +1,583 @@
+{
+ "generatedAt": "2026-12-21T15:43:26.059Z",
+ "schemaVersion": 5,
+ "providers": [
+  {
+   "provider": "claude",
+   "plan": "max",
+   "windows": [
+    {
+     "id": "five_hour",
+     "label": "session",
+     "kind": "session",
+     "resetsAt": "2026-12-21T20:30:00+00:00",
+     "percentRemaining": 98,
+     "pace": {
+      "status": "behind",
+      "reservePercentPoints": 2.4781,
+      "burnMultiple": 0.4466
+     }
+    },
+    {
+     "id": "seven_day",
+     "label": "week",
+     "kind": "weekly",
+     "resetsAt": "2026-12-28T00:00:00+00:00",
+     "percentRemaining": 77,
+     "pace": {
+      "status": "ahead",
+      "reservePercentPoints": -13.6405,
+      "burnMultiple": 2.4574
+     }
+    },
+    {
+     "id": "model:fable",
+     "label": "Fable week",
+     "kind": "model",
+     "resetsAt": "2026-12-28T00:00:00+00:00",
+     "percentRemaining": 95,
+     "pace": {
+      "status": "behind",
+      "reservePercentPoints": 4.3595,
+      "burnMultiple": 0.5342
+     }
+    }
+   ],
+   "state": {
+    "status": "fresh",
+    "stale": false
+   },
+   "quotaSemantics": {
+    "status": "known",
+    "effectiveAvailability": [
+     {
+      "scope": "all_models",
+      "status": "known",
+      "effectivePercentRemaining": 77,
+      "boundedBy": [
+       "five_hour",
+       "seven_day"
+      ],
+      "limitingWindowIds": [
+       "seven_day"
+      ],
+      "pace": {
+       "status": "mixed",
+       "aheadWindowIds": [
+        "seven_day"
+       ],
+       "worstReservePercentPoints": -13.6405,
+       "worstReserveWindowId": "seven_day"
+      },
+      "runway": {
+       "status": "projected_exhaustion",
+       "usableRunwaySeconds": 189507,
+       "projectedExhaustedAt": "2026-12-23T20:21:53.300Z",
+       "limitingWindowId": "seven_day",
+       "projectionConfidence": "early"
+      },
+      "selection": {
+       "status": "known",
+       "spendPriority": -1.5447
+      }
+     },
+     {
+      "scope": "model:fable",
+      "status": "known",
+      "effectivePercentRemaining": 77,
+      "boundedBy": [
+       "five_hour",
+       "seven_day",
+       "model:fable"
+      ],
+      "limitingWindowIds": [
+       "seven_day"
+      ],
+      "pace": {
+       "status": "mixed",
+       "aheadWindowIds": [
+        "seven_day"
+       ],
+       "worstReservePercentPoints": -13.6405,
+       "worstReserveWindowId": "seven_day"
+      },
+      "runway": {
+       "status": "projected_exhaustion",
+       "usableRunwaySeconds": 189507,
+       "projectedExhaustedAt": "2026-12-23T20:21:53.300Z",
+       "limitingWindowId": "seven_day",
+       "projectionConfidence": "early"
+      },
+      "selection": {
+       "status": "known",
+       "spendPriority": -0.5305
+      }
+     }
+    ]
+   }
+  },
+  {
+   "provider": "codex",
+   "plan": "team",
+   "windows": [
+    {
+     "id": "five_hour",
+     "label": "session",
+     "kind": "session",
+     "resetsAt": "2026-12-21T16:04:11.000Z",
+     "percentRemaining": 97,
+     "pace": {
+      "status": "behind",
+      "reservePercentPoints": 90.0837,
+      "burnMultiple": 0.0322
+     }
+    },
+    {
+     "id": "weekly",
+     "label": "week",
+     "kind": "weekly",
+     "resetsAt": "2026-12-27T17:41:01.000Z",
+     "percentRemaining": 84,
+     "pace": {
+      "status": "ahead",
+      "reservePercentPoints": -2.8808,
+      "burnMultiple": 1.2196
+     }
+    }
+   ],
+   "credits": {
+    "unlimited": false,
+    "unit": "credits"
+   },
+   "state": {
+    "status": "fresh",
+    "stale": false
+   },
+   "quotaSemantics": {
+    "status": "known",
+    "effectiveAvailability": [
+     {
+      "scope": "all_models",
+      "status": "known",
+      "effectivePercentRemaining": 84,
+      "boundedBy": [
+       "five_hour",
+       "weekly"
+      ],
+      "limitingWindowIds": [
+       "weekly"
+      ],
+      "pace": {
+       "status": "mixed",
+       "aheadWindowIds": [
+        "weekly"
+       ],
+       "worstReservePercentPoints": -2.8808,
+       "worstReserveWindowId": "weekly"
+      },
+      "runway": {
+       "status": "projected_exhaustion",
+       "usableRunwaySeconds": 416562,
+       "projectedExhaustedAt": "2026-12-26T11:26:07.618Z",
+       "limitingWindowId": "weekly",
+       "projectionConfidence": "established"
+      },
+      "selection": {
+       "status": "known",
+       "spendPriority": 0.159
+      }
+     }
+    ]
+   }
+  },
+  {
+   "provider": "cursor",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "Cursor sign-in required"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "copilot",
+   "plan": "individual",
+   "windows": [
+    {
+     "id": "chat",
+     "label": "chat",
+     "kind": "monthly",
+     "percentRemaining": 95,
+     "resetsAt": "2027-01-01T00:00:00.000Z",
+     "pace": {
+      "status": "unknown",
+      "reason": "missing_cycle"
+     }
+    },
+    {
+     "id": "completions",
+     "label": "completions",
+     "kind": "monthly",
+     "percentRemaining": 100,
+     "resetsAt": "2027-01-01T00:00:00.000Z",
+     "pace": {
+      "status": "unknown",
+      "reason": "missing_cycle"
+     }
+    },
+    {
+     "id": "premium_interactions",
+     "label": "premium interactions",
+     "kind": "monthly",
+     "percentRemaining": 0,
+     "resetsAt": "2027-01-01T00:00:00.000Z",
+     "pace": {
+      "status": "unknown",
+      "reason": "missing_cycle"
+     }
+    }
+   ],
+   "state": {
+    "status": "fresh",
+    "stale": false
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": [],
+    "unresolvedWindowIds": [
+     "chat",
+     "completions",
+     "premium_interactions"
+    ]
+   }
+  },
+  {
+   "provider": "grok",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "Grok sign-in required",
+    "authStatus": "unusable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "kimi",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "kimi_credential_unavailable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "zai",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "zai_credential_unavailable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "agy",
+   "windows": [
+    {
+     "id": "gemini_5h",
+     "label": "Gemini 5-hour",
+     "kind": "session",
+     "resetsAt": "2026-12-21T20:43:25.000Z",
+     "percentRemaining": 100,
+     "pace": {
+      "status": "on_pace",
+      "reservePercentPoints": 0.0059,
+      "burnMultiple": 0
+     }
+    },
+    {
+     "id": "gemini_weekly",
+     "label": "Gemini weekly",
+     "kind": "weekly",
+     "resetsAt": "2026-12-22T18:00:16.000Z",
+     "resetText": "You have used some of your weekly limit, it will fully refresh in 1 day, 2 hours.",
+     "percentRemaining": 100,
+     "pace": {
+      "status": "behind",
+      "reservePercentPoints": 84.3568,
+      "burnMultiple": 0
+     }
+    },
+    {
+     "id": "claude_gpt_5h",
+     "label": "Claude/GPT 5-hour",
+     "kind": "session",
+     "percentRemaining": 100,
+     "pace": {
+      "status": "unknown",
+      "reason": "missing_cycle"
+     }
+    },
+    {
+     "id": "claude_gpt_weekly",
+     "label": "Claude/GPT weekly",
+     "kind": "weekly",
+     "percentRemaining": 100,
+     "pace": {
+      "status": "unknown",
+      "reason": "missing_cycle"
+     }
+    }
+   ],
+   "state": {
+    "status": "fresh",
+    "stale": false
+   },
+   "quotaSemantics": {
+    "status": "known",
+    "effectiveAvailability": [
+     {
+      "scope": "gemini",
+      "status": "known",
+      "effectivePercentRemaining": 100,
+      "boundedBy": [
+       "gemini_5h",
+       "gemini_weekly"
+      ],
+      "limitingWindowIds": [
+       "gemini_5h",
+       "gemini_weekly"
+      ],
+      "pace": {
+       "status": "behind",
+       "worstReservePercentPoints": 0.0059,
+       "worstReserveWindowId": "gemini_5h"
+      },
+      "runway": {
+       "status": "through_reset",
+       "projectionConfidence": "early"
+      },
+      "selection": {
+       "status": "known",
+       "spendPriority": 6.2367
+      }
+     },
+     {
+      "scope": "claude_gpt",
+      "status": "known",
+      "effectivePercentRemaining": 100,
+      "boundedBy": [
+       "claude_gpt_5h",
+       "claude_gpt_weekly"
+      ],
+      "limitingWindowIds": [
+       "claude_gpt_5h",
+       "claude_gpt_weekly"
+      ],
+      "pace": {
+       "status": "unknown",
+       "unknownWindowIds": [
+        "claude_gpt_5h",
+        "claude_gpt_weekly"
+       ]
+      },
+      "runway": {
+       "status": "unknown",
+       "unmeasurableWindowIds": [
+        "claude_gpt_5h",
+        "claude_gpt_weekly"
+       ]
+      },
+      "selection": {
+       "status": "unknown"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "provider": "alibaba",
+   "windows": [],
+   "state": {
+    "status": "unavailable",
+    "stale": false,
+    "error": "bl_cli_unavailable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "opencode-go",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "opencode_go_credential_unavailable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": [],
+    "unresolvedWindowIds": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "commandcode",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "commandcode_sign_in_required",
+    "authStatus": "unusable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "minimax",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "minimax_credential_unavailable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "mimo",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "mimo_credential_unavailable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": [],
+    "unresolvedWindowIds": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "deepseek",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "deepseek_credential_unavailable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": [],
+    "unresolvedWindowIds": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "openrouter",
+   "windows": [],
+   "credits": {
+    "unlimited": true,
+    "unit": "usd"
+   },
+   "state": {
+    "status": "fresh",
+    "stale": false
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": [],
+    "unresolvedWindowIds": []
+   }
+  },
+  {
+   "provider": "elevenlabs",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "elevenlabs_credential_unavailable",
+    "authStatus": "unusable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "devin",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "devin_credential_unavailable",
+    "authStatus": "unusable",
+    "remedyCommand": "devin auth login"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "muse",
+   "windows": [],
+   "state": {
+    "status": "auth_required",
+    "stale": false,
+    "error": "muse_credential_unavailable",
+    "authStatus": "unusable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  },
+  {
+   "provider": "higgsfield",
+   "windows": [],
+   "state": {
+    "status": "unavailable",
+    "stale": false,
+    "error": "higgsfield_cli_unavailable"
+   },
+   "quotaSemantics": {
+    "status": "unknown",
+    "effectiveAvailability": []
+   },
+   "notSetUp": true
+  }
+ ]
+}

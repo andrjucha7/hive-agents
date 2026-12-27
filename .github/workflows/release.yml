@@ -1,0 +1,138 @@
+# Builds the hived release files. A pushed tag v<major>.<minor>.<patch> publishes them;
+# a manual run is a dry run: it builds and uploads artifacts, but creates no release.
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the tag is the hived version
+        if: github.event_name == 'push'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: scripts/release-assets.sh check-tag "$TAG"
+      - run: scripts/release-assets.sh manifest dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: manifest
+          path: dist/manifest.json
+          if-no-files-found: error
+
+  build:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      ARCH: ${{ matrix.arch }}
+      NODE_OPTIONS: --max-old-space-size=4096 # as in tests.yml: the default can be too little for vite build
+      # Ubuntu 22.04, the oldest supported Linux: hived gets its glibc.
+      BUILD_IMAGE: ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the web app (before hived, which carries it)
+        working-directory: apps/desktop
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Build hived on Ubuntu 22.04 with the runner's Rust
+        run: |
+          docker run --rm -v "$PWD:/src" -v "$(rustc --print sysroot):/rust:ro" -w /src "$BUILD_IMAGE" sh -euc '
+            apt-get update -q
+            apt-get install -qy --no-install-recommends build-essential ca-certificates
+            PATH="/rust/bin:$PATH" cargo build --release --locked -p hived --features embed-web
+          '
+      - run: scripts/release-assets.sh check-glibc target/release/hived
+      - run: scripts/release-assets.sh pack target/release/hived "$ARCH" dist
+      # A dry run stops here too: hived carries the web app (feature embed-web).
+      - name: Check that the packed hived serves the web app by itself
+        run: |
+          test ! -e /usr/local/share/hive-web # hived would serve that copy
+          scripts/release-assets.sh check-web dist/hived-*-"$ARCH"-linux.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hived-${{ matrix.arch }}
+          path: |
+            dist/hived-*-${{ matrix.arch }}-linux.tar.gz
+            dist/hived-*-${{ matrix.arch }}-linux.tar.gz.sha256
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push'
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+      - name: Verify artifacts and tag, upload to a draft, then make it public
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${TAG#v}"
+          jq -e --arg v "$version" \
+            'keys == ["api_version", "version"] and .version == $v and (.api_version | type == "number" and . == floor and . >= 1)' \
+            dist/manifest/manifest.json >/dev/null
+          files=(dist/manifest/manifest.json)
+          for arch in x86_64 aarch64; do
+            name="hived-$version-$arch-linux.tar.gz"
+            (
+              cd "dist/hived-$arch" || exit
+              [ "$(wc -l <"$name.sha256")" -eq 1 ]
+              grep -Eq "^[0-9a-f]{64}  ${name//./\\.}$" "$name.sha256"
+              sha256sum --check --strict "$name.sha256"
+            )
+            files+=("dist/hived-$arch/$name" "dist/hived-$arch/$name.sha256")
+          done
+          ref_json="$(gh api "repos/$GH_REPO/git/ref/tags/$TAG")"
+          ref_type="$(jq -r .object.type <<<"$ref_json")"
+          ref_sha="$(jq -r .object.sha <<<"$ref_json")"
+          if [ "$ref_type" = tag ]; then
+            ref_sha="$(gh api "repos/$GH_REPO/git/tags/$ref_sha" --jq .object.sha)"
+          fi
+          [ "$ref_sha" = "$GITHUB_SHA" ]
+          # A run that failed half way leaves a draft: replace it. A public release stops the job.
+          out="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>&1)" && status=0 || status=$?
+          if [ "$status" -eq 0 ]; then
+            [ "$out" = true ] || { echo "release $TAG is already public" >&2; exit 1; }
+            gh release delete "$TAG" --yes
+          elif [[ "$out" != *"release not found"* ]]; then
+            echo "$out" >&2
+            exit 1
+          fi
+          gh release create "$TAG" --draft --verify-tag --title "$TAG" --generate-notes "${files[@]}"
+          gh release edit "$TAG" --draft=false

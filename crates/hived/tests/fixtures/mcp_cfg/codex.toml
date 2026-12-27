@@ -1,0 +1,16 @@
+# my own settings
+model = "gpt-5"   # keep me
+
+[mcp_servers.files]
+command = "npx"
+args = ["-y", "files-mcp"]
+
+[mcp_servers.files.env]
+FILES_ROOT = "/srv/x"
+
+[mcp_servers.docs]
+url = "https://docs.example/mcp"
+bearer_token_env_var = "DOCS_KEY"
+
+[projects."/srv/app"]
+trust_level = "trusted"

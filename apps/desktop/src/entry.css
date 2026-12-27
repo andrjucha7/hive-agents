@@ -1,0 +1,59 @@
+.canvas select option {
+  background: #242529;
+  color: #eee;
+}
+.settings-page p {
+  color: #989ba3;
+  font-size: 13px;
+}
+.settings-page strong,
+.setting-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.settings-page h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 6px 10px 15px;
+}
+.settings-sheet section {
+  margin: 14px 0;
+  border-radius: 14px;
+  background: #17181b;
+  padding: 20px;
+  border: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.setting-row {
+  justify-content: space-between;
+  min-height: 28px;
+  flex-wrap: wrap;
+}
+.setting-row + .setting-row {
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.settings-sheet input:not([type="checkbox"]),
+.settings-sheet select,
+.settings-sheet textarea {
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: #ffffff08;
+  border: 1px solid var(--edge);
+  min-width: 0;
+  color: #ddd;
+}
+.settings-sheet input[type="number"] {
+  width: 85px;
+}
+.settings-sheet input[type="checkbox"] {
+  cursor: pointer;
+}
+.settings-sheet [role="status"] {
+  color: var(--accent);
+  margin-top: 15px;
+}

@@ -1,0 +1,25 @@
+# User-wide defaults for hive (copy to ~/.hive/config.toml).
+# Merge order: built-in defaults < ~/.hive/config.toml < .hive.toml < ~/.hive/projects/<name>.toml.
+# Per-project identity keys (project.name, project.repo) are ignored here.
+
+[project]
+cap = 4
+guard_cap = 4
+model = "opus"
+
+[quota]
+min_remaining = 15
+
+[effort]
+worker = "medium"
+guard = "high"
+
+[agents.worker]
+cmd = "claude"
+# mcp_config = "~/.hive/mcp-worker.json"   # optional per-machine MCP server config
+
+[agents.guard]
+cmd = "pi"
+model = "provider/model-id"
+effort = "high"
+# skills = ["~/.agents/skills"]            # optional per-machine skill directories

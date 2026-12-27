@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "github": {"_hive":"managed by hive","command":"npx","args":["-y","github"],"env":{"GH_KEY":"${HIVE_MCP_GITHUB_0}"},"toolExposure":{"push":"hidden"}},
+    "web": {"_hive":"managed by hive","url":"https://x.dev/mcp","headers":{"Authorization":"${HIVE_MCP_WEB_0}"}},
+    "files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "files-mcp"
+      ],
+      "env": {
+        "FILES_ROOT": "/srv/x"
+      }
+    },
+    "docs": {
+      "url": "https://docs.example/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DOCS_KEY}"
+      }
+    }
+  }
+}

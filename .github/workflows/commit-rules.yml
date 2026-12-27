@@ -1,0 +1,20 @@
+name: commit-rules
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  commit-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Check commit rules (empty messages, no AI signatures)
+        run: python3 bin/hive check-commits --base "origin/${GITHUB_BASE_REF:-main}"

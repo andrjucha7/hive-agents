@@ -1,0 +1,43 @@
+[package]
+name = "hived"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Puts apps/desktop/dist into the binary (release builds); needs `npm run build` first.
+embed-web = []
+
+[[bin]]
+name = "hived"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+base64 = "0.22"
+cap-std = "4.0.3"
+chrono = "0.4"
+chrono-tz = "0.10"
+croner = "5"
+futures-util = "0.3"
+hive-core = { path = "../hive-core" }
+pty-process = { version = "0.5", features = ["async"] }
+regex = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+rustix = { version = "1", features = ["fs", "mount", "process", "thread", "time"] }
+ureq = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.10"
+tar = { version = "0.4", default-features = false }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+toml = "0.9.12"
+tokio = { version = "1", features = ["io-util", "macros", "rt-multi-thread", "net", "process", "signal", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
+jsonwebtoken = { version = "12", default-features = false, features = ["aws_lc_rs"] }
+aws-lc-rs = "1"
+ciborium = "0.2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+tokio-tungstenite = "0.26"

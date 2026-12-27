@@ -1,0 +1,82 @@
+.canvas {
+  --accent: #f6bf66;
+  --edge: #ffffff12;
+  gap: 8px;
+  padding: 8px 8px 8px 0;
+  font:
+    13px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #dfdfe2;
+  background: #101113;
+  color-scheme: dark;
+}
+.canvas * {
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff21 transparent;
+}
+/* In the base layer and not for Radix or Orbit buttons, so a component's own style wins. */
+@layer base {
+  .canvas button:not(:disabled, [class*="rt-"], [data-slot], [data-radix-collection-item]),
+  .canvas select {
+    cursor: pointer;
+  }
+  .canvas button:not([class*="rt-"], [data-slot], [data-radix-collection-item]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}
+.canvas .text-zinc-500,
+.canvas .text-zinc-400 {
+  color: #989ba3;
+}
+.canvas-path {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  width: min(calc(100% - 32px), 710px);
+  margin: 6px auto 4px;
+  padding-inline: 8px;
+  font-size: 11px;
+  color: #989ba3;
+}
+.canvas-path span:last-child {
+  white-space: nowrap;
+}
+.canvas-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #989ba3;
+}
+.canvas-empty h2 {
+  font-size: 20px;
+  color: #eee;
+  font-weight: 600;
+}
+.canvas-empty img {
+  width: 38px;
+  height: 38px;
+}
+.terminal-pane { position: relative; height: 100%; background: #09090b; }
+.terminal-state { position: absolute; top: 6px; right: 10px; padding: 2px 8px; border-radius: 999px; font-size: 11px; color: var(--accent); background: #17181bd9; }
+.canvas-unsupported {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #8b8c94;
+}
+.canvas-approvals {
+  max-width: 790px;
+  margin: -12px auto 0;
+  padding: 0 clamp(18px, 4vw, 62px) 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}

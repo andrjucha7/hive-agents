@@ -1,0 +1,24 @@
+@layer theme, base, radix, components, utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@radix-ui/themes/styles.css" layer(radix);
+@import "@fontsource-variable/geist";
+@import "@xterm/xterm/css/xterm.css";
+@import "./ui/orbit.css";
+
+@layer base {
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+@layer radix {
+  .radix-themes {
+    --default-font-family: "Geist Variable", sans-serif;
+    /* Radix sets break-word, which every screen would inherit and wrap differently. */
+    overflow-wrap: normal;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "docs": {
+      "disabled": false,
+      "headers": {
+        "X-Key": "abc"
+      },
+      "serverUrl": "https://docs.example/mcp"
+    },
+    "files": {
+      "args": [
+        "-y",
+        "files-mcp"
+      ],
+      "command": "npx",
+      "disabled": false,
+      "env": {
+        "FILES_ROOT": "/srv/x"
+      }
+    }
+  }
+}

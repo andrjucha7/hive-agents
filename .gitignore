@@ -1,0 +1,14 @@
+__pycache__/
+/target/
+apps/desktop/node_modules/
+apps/desktop/dist/
+apps/desktop/src-tauri/target/
+.env*
+!.env.example
+data/
+*.wav
+*.mp3
+*.sops.*
+*.tfstate*
+*.log
+.DS_Store

@@ -1,0 +1,10 @@
+[
+  {"cli": "claude", "text": "Prompt is too long"},
+  {"cli": "claude", "text": "Prompt is too long · automatic compaction failed: request timed out"},
+  {"cli": "claude", "text": "API Error: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"prompt is too long: 214513 tokens > 200000 maximum\"}}"},
+  {"cli": "claude", "text": "API Error: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"input length and `max_tokens` exceed context limit: 190000 + 32000 > 200000\"}}"},
+  {"cli": "codex", "text": "Codex ran out of room in the model's context window. Start a new thread or clear earlier history before retrying."},
+  {"cli": "codex", "text": "{\"error\":{\"message\":\"Your input exceeds the context window of this model.\",\"code\":\"context_length_exceeded\"}}"},
+  {"cli": "pi", "text": "(pi exited with status 1)\n400 This model's maximum context length is 131072 tokens."},
+  {"cli": "agy", "text": "(agy exited with status 1)\nThe input token count (1100000) exceeds the maximum number of tokens allowed (1048576)."}
+]
