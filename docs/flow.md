@@ -25,7 +25,7 @@ flowchart TD
 
 The PR opens only after the guard finishes: the worker's `hive done` tests and records the tested commit locally without pushing, and the guard's `hive done` pushes once and opens the PR with the full report and findings so CI runs once on reviewed code. **Known cost:** until the guard finishes, the slice's commits exist only on that machine.
 
-A worker or guard can run in the Antigravity CLI: set `cmd = "agy"` in `[agents.worker]` or `[agents.guard]` (example in the [README](../README.md#another-agent-for-a-role)). The flow stays the same. If agy is not ready (no login, or its first-run setup is open), a worker runs in Claude Code and a guard waits for the human. A review in agy always takes the full lane.
+A worker or guard can run in the Antigravity CLI: set `cmd = "agy"` in `[agents.worker]` or `[agents.guard]` (example in the [reference](reference.md#another-agent-for-a-role)). The flow stays the same. If agy is not ready (no login, or its first-run setup is open), a worker runs in Claude Code and a guard waits for the human. A review in agy always takes the full lane.
 
 The watcher also supervises the queen (decision Q21): when her tab or process is gone while the round runs, it starts her again in a new tab, resuming her Claude session when hive knows its id, and her first prompt carries the messages she missed. At most 3 restarts in 15 min, with a 2 and 4 min backoff; then it gives up with a `blocked` board line. `hive queen --stop`, `hive stop` and `hive board clear` end supervision until the queen is started again.
 
