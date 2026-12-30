@@ -24,8 +24,6 @@ The full flow with a diagram: [docs/flow.md](docs/flow.md).
 You need:
 
 - Python 3.11+, `git`, and `gh` (signed in)
-- [Claude Code](https://claude.com/claude-code) and the Herdr terminal (its `hc` command)
-- [Pi](https://github.com/earendil-works/pi) for the guard, or set the guard to Claude (step 3)
 - Optional: Rust and Node.js 24 for the app, `quota-axi` for usage limits
 
 **1. Install hive**
