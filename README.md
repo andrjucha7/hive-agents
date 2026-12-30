@@ -85,7 +85,7 @@ The command and file rules are guardrails, not a sandbox, and they differ per ag
 
 ## Other features
 
-- **Agents per role:** Claude Code, Pi or Antigravity for workers and guards
+- **Agents per role:** Claude Code, Pi, Codex or Antigravity for workers and guards
 - **Limits:** a cap on parallel agents and on test runs, and a queue when usage runs low
 - **Previews:** one stable URL per open PR, with screenshots in the report
 - **Several machines:** shared global settings through a [sync key](docs/sync-key.md)
